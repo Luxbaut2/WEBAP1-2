@@ -9,10 +9,11 @@
         .question { cursor: pointer; }
         .question.open { color: #c0392b; }
     </style>
-    <script src="../../library/jquery-4.0.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
         $(document).ready(function()
         {
+            console.log("Works?");
             let bar = 0;
 
             // TODO: click on a .question: slideToggle() the answer, toggle the class open
@@ -33,7 +34,8 @@
             // TODO: animate the width of #bar
             $(".question").click(function() {
                  $('.answer:visible').length;
-                $("#bar").animate(bar, 0.25);
+                 bar = bar * 0.25
+                $("#bar").animate({ "width":"px" });
                 console.log(bar);
                 
             });
