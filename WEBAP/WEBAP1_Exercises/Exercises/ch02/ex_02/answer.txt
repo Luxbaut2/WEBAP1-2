@@ -1,1 +1,2 @@
 TODO: What happens if the file does not exist?
+It gives out a "404" error code, meaning the site can't be found.

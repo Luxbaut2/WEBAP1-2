@@ -9,6 +9,10 @@
         $(document).ready(function()
         {
             // TODO: load the corresponding text file when a link is clicked
+            $("a").click(function(){
+                let fileName = $(this).attr("id");
+                $("#output").load(fileName + ".txt");
+            });
         });
     </script>
 </head>

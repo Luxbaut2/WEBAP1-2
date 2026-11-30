@@ -1,1 +1,2 @@
 TODO: Why can't the LPEM website be loaded?
+It's a default block function, meaning every attempt to fetch something for that site will be blocked and denied. 

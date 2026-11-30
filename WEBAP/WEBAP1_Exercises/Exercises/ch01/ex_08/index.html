@@ -1,49 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Exercise 1.8</title>
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <style>
-        .answer { display: none; }
-        .question { cursor: pointer; }
-        .question.open { color: #c0392b; }
+        .answer {
+            display: none;
+        }
+
+        .question {
+            cursor: pointer;
+        }
+
+        .question.open {
+            color: #c0392b;
+        }
     </style>
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script src="../../library/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
-            console.log("Works?");
-            let bar = 0;
+        $(document).ready(function () {
+            function loadBar() {
+                let bar = $('.answer:visible').length;
+                let barWidth = 0;
+                if (bar !== 0) {
+                    barWidth = bar * 0.25;
+                }
+                $("#bar").animate({ "width": barWidth + "%" }, "fast");
+            }
 
             // TODO: click on a .question: slideToggle() the answer, toggle the class open
-            $(".question").click(function(){
+            $(".question").click(function () {
+
                 $(this).toggleClass("open");
-                $(this).next().slideToggle();
+                $(this).next().slideToggle(function () {
+                    loadBar();
+                });
             });
 
             // TODO: #showAll / #hideAll
-            $("#showAll").click(function() {
-                $(".answer").slideDown();
+            $("#showAll").click(function () {
+                $(".question").removeClass("open");
+                $(".answer").slideDown(function () {
+                    loadBar();
+                });
             });
-            $("#hideAll").click(function() {
-                $(".answer").slideUp();
+            $("#hideAll").click(function () {
+                $(".question").removeClass("open");
+                $(".answer").slideUp(function () {
+                    loadBar();
+                });
             });
-            
 
             // TODO: animate the width of #bar
-            $(".question").click(function() {
-                 $('.answer:visible').length;
-                 bar = bar * 0.25
-                $("#bar").animate({ "width":"px" });
-                console.log(bar);
-                
-            });
-            
-            
+            loadBar();
+
+
         });
     </script>
 </head>
+
 <body>
     <h2>Exercise 1.8 – FAQ with animations</h2>
     <p>
@@ -62,4 +79,5 @@
     </div>
     <div id="bar" class="bar"></div>
 </body>
+
 </html>
