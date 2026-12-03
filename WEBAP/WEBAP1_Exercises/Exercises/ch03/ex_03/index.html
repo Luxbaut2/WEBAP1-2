@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>A2 – Task 3</title>
+    <link rel="stylesheet" href="../../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+
+        // TODO: #load: load getNumbers.php into #output
+        $(document).ready(function () {
+            $("#load").click(function() {
+                let inputNumber = $("#input").val();
+                $("#output").load("getNumbers.php?number=" + inputNumber);
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <input id="input" placeholder="Enter a number">
+    <a href="#" id="load">Load numbers</a>
+    <ul id="output"></ul>
+</body>
+
+</html>

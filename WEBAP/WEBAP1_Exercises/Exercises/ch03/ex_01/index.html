@@ -10,8 +10,8 @@
 
         // TODO: #load: load getNumbers.php into #output
         $(document).ready(function () {
-            $("#output").html();
             $("#load").click(function () {
+                $("#output").html();
                 $.ajax({
                     url: "getNumbers.php",
                     method: "GET",
@@ -19,7 +19,6 @@
                     dataType: "json"
                 })
                     .done(function (data) {
-                        console.log(data);
                         for (let i = 0; i < data.length; i++) {
                             if (i === (data.length - 1)) {
                                 $("#output").append(data[i]);
