@@ -2,9 +2,9 @@
 header("Content-Type: application/json");
 
 if (isset($_GET["number"])) {
-    $number = parseint($_GET["number"];
+    $number = $_GET["number"];
     $output = [];
-    )
+    
     for ($i = 1; $i <= $number; $i++) {
         $output[] = $i;
     }
