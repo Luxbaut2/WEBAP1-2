@@ -1,19 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>A2 – Task 1</title>
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
-            // TODO: #load: load getNumbers.php into #output
+
+        // TODO: #load: load getNumbers.php into #output
+        $(document).ready(function () {
+            $("#output").html();
+            $("#load").click(function(){
+                $.ajax({
+                    url: "getNumbers.php",
+                    type: "GET",
+                    data: { number: 25 },
+                    dataType: "json",
+                    success: function (data) {
+                        $.each(data, function (i, el) {
+                            $("#output").append($("<div>").text(el));
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(status, error);
+                    }
+
+                })
+            
+            });
         });
+
+
     </script>
 </head>
+
 <body>
     <a href="#" id="load">Load numbers</a>
     <div id="output"></div>
 </body>
+
 </html>
