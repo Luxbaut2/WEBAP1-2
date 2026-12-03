@@ -30,7 +30,7 @@
                         }
                     })
                     .fail(function (xhr, status, error) {
-                        alert("Error: " + xhr.status + " " + error);
+                        $("#output").append("Error: " + xhr.status + " " + error);
                     })
             });
 
