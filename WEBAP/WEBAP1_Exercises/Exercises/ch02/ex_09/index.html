@@ -12,9 +12,8 @@
             // TODO 2: when a brand is selected (event change), #cars shows the cars of this brand
             $("#brands").change(function () { 
                 let brand = $(this).val();
-                console.log(("#cars").load("cars.html #" + brand)); 
+                $("#cars").load("cars.html ." + brand); 
             });
-            //  (cars.html)
         });
     </script>
 </head>
