@@ -9,7 +9,7 @@
         $(document).ready(function()
         {
             // TODO: #load: load getClassList.php into #list
-            $("#className").on("change", function() {
+            $("#className").on("input", function() {
                 let className = $("#className").val();
                 $("#list").load("getClassDataList.php?input=" + className);
             });
