@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>A2 – Task 6</title>
+    <link rel="stylesheet" href="../../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function()
+        {
+            // TODO: #load: load getClassList.php into #list
+            $("#className").on("change", function() {
+                let className = $("#className").val();
+                $("#list").load("getClassDataList.php?input=" + className);
+            });
+        });
+    </script>
+</head>
+<body>
+    <input type="text" id="className" placeholder="Enter a class" list="list">
+    <datalist id="list"></datalist>
+</body>
+</html>

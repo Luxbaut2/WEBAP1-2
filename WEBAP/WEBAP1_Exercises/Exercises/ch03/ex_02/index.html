@@ -11,26 +11,9 @@
         // TODO: #load: load getNumbers.php into #output
         $(document).ready(function () {
             $("#load").click(function () {
-                $("#output").html();
-                $.ajax({
-                    url: "getNumbers.php",
-                    method: "GET",
-                    data: { number: 25 },
-                    dataType: "json"
-                })
-                    .done(function (data) {
-                        console.log(data)
-                        for (let i = 0; i < data.length; i++) {
-                            $("#output").append("<li>" + data[i] + "</li>");
-                        }
-                    })
-                    .fail(function (xhr, status, error) {
-                        $("#output").append("Error: " + xhr.status + " " + error);
-                    })
+                $("#output").load("getNumbers.php");
             });
-
         });
-
 
     </script>
 </head>
