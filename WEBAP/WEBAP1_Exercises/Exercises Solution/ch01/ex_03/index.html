@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 1.3 – Solution</title>
+    <link rel="stylesheet" href="../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+        function greet()
+        {
+            let first = $("#firstName").val().trim();
+            let last  = $("#lastName").val().trim();
+
+            if (first === "" || last === "")
+            {
+                $("#message").text("Please fill in both fields!").addClass("error");
+                if (first === "")
+                {
+                    $("#firstName").focus();
+                }
+                else
+                {
+                    $("#lastName").focus();
+                }
+                return;
+            }
+
+            $("#message").text("").removeClass("error");
+            $("#output").text("Hello " + first + " " + last + "!");
+            $("#firstName").val("");
+            $("#lastName").val("");
+            $("#firstName").focus();
+        }
+
+        $(document).ready(function()
+        {
+            $("#greet").click(greet);
+
+            $("#lastName").keyup(function(e)
+            {
+                if (e.key === "Enter")
+                {
+                    greet();
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>Exercise 1.3 – Greeting</h2>
+    <p>
+        <input type="text" id="firstName" placeholder="First name">
+        <input type="text" id="lastName" placeholder="Last name">
+        <button id="greet">Greet me</button>
+    </p>
+    <p id="message"></p>
+    <div id="output" class="box"></div>
+</body>
+</html>

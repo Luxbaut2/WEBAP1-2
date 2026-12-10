@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>A2 – Task 2 – Solution</title>
+    <link rel="stylesheet" href="../../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function()
+        {
+            $("#load").click(function(e)
+            {
+                e.preventDefault();
+                $("#list").load("getNumbers.php");
+            });
+        });
+    </script>
+</head>
+<body>
+    <a href="#" id="load">Load numbers</a>
+    <ul id="list"></ul>
+</body>
+</html>

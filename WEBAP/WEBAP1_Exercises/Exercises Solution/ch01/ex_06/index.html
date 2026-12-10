@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 1.6 – Solution</title>
+    <link rel="stylesheet" href="../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+        function updateCount()
+        {
+            $("#count").text($("#list li").not(".done").length);
+        }
+
+        function addTask()
+        {
+            let task = $("#task").val().trim();
+            if (task !== "")
+            {
+                $("#list").append($("<li>").text(task));
+                $("#task").val("").focus();
+                updateCount();
+            }
+        }
+
+        $(document).ready(function()
+        {
+            $("#add").click(addTask);
+
+            $("#task").keyup(function(e)
+            {
+                if (e.key === "Enter")
+                {
+                    addTask();
+                }
+            });
+
+            // event delegation: works for <li> elements added later
+            $("#list").on("click", "li", function()
+            {
+                $(this).toggleClass("done");
+                updateCount();
+            });
+
+            $("#clearDone").click(function()
+            {
+                $("#list li.done").remove();
+                updateCount();
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>Exercise 1.6 – To-do list</h2>
+    <p>
+        <input type="text" id="task" placeholder="New task">
+        <button id="add">Add</button>
+        <button id="clearDone">Remove completed tasks</button>
+    </p>
+    <p>Open tasks: <span id="count">0</span></p>
+    <ul id="list"></ul>
+</body>
+</html>
