@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 1.4 – Solution</title>
+    <link rel="stylesheet" href="../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+        function calculate()
+        {
+            let a  = Number($("#a").val());
+            let b  = Number($("#b").val());
+            let op = $("#op").val();
+            let result;
+
+            $("#result").removeClass("error");
+
+            if ($("#a").val() === "" || $("#b").val() === "" || isNaN(a) || isNaN(b))
+            {
+                $("#result").text("Invalid input").addClass("error");
+                return;
+            }
+
+            if (op === "+")      { result = a + b; }
+            else if (op === "-") { result = a - b; }
+            else if (op === "*") { result = a * b; }
+            else
+            {
+                if (b === 0)
+                {
+                    $("#result").text("Division by zero is not allowed").addClass("error");
+                    return;
+                }
+                result = a / b;
+            }
+
+            $("#result").text(result);
+        }
+
+        $(document).ready(function()
+        {
+            $("#calc").click(calculate);
+
+            // advanced: update automatically
+            $("#a, #b").on("input", calculate);
+            $("#op").change(calculate);
+        });
+    </script>
+</head>
+<body>
+    <h2>Exercise 1.4 – Calculator</h2>
+    <p>
+        <input type="number" id="a" placeholder="Number 1">
+        <select id="op">
+            <option value="+">+</option>
+            <option value="-">−</option>
+            <option value="*">×</option>
+            <option value="/">÷</option>
+        </select>
+        <input type="number" id="b" placeholder="Number 2">
+        <button id="calc">=</button>
+        <span id="result" class="result"></span>
+    </p>
+</body>
+</html>

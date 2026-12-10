@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>A2 – Task 6 – Solution</title>
+    <link rel="stylesheet" href="../../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function()
+        {
+            $("#input").on("input", function()
+            {
+                let text = $(this).val().trim();
+                $("#classes").load("getClassDatalist.php?input=" + encodeURIComponent(text));
+            });
+        });
+    </script>
+</head>
+<body>
+    <label>Class: <input type="text" id="input" list="classes" autocomplete="off"></label>
+    <datalist id="classes"></datalist>
+</body>
+</html>

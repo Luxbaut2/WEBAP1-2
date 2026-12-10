@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>A2 – Task 4 – Solution</title>
+    <link rel="stylesheet" href="../../../assets/exercise.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function()
+        {
+            $("#load").click(function()
+            {
+                $("#list").load("getClassList.php");
+            });
+        });
+    </script>
+</head>
+<body>
+    <button id="load">Load classes</button>
+    <ul id="list"></ul>
+</body>
+</html>
